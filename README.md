@@ -33,4 +33,10 @@ uv run bench --root example run alias-table/r1 --suite toy-dev-v1 --device my-la
 
 Releases use tags such as `v0.1.0`. Each benchmark pins one in `bench.yaml` and `pyproject.toml`. Changes are listed in the [changelog](CHANGELOG.md).
 
+## Contact
+
+Questions or ideas: [matteo.lai.97@gmail.com](mailto:matteo.lai.97@gmail.com). For errors and proposals, please open an issue, so that others can see it. **Never send patient data**, by email or in an issue.
+
+---
+
 Code is under [Apache-2.0](LICENSE). Text and synthetic data are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
