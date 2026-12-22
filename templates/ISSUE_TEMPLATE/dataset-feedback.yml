@@ -1,0 +1,39 @@
+name: Dataset feedback
+description: Suggest a synthetic case or report a reference error.
+title: "[Dataset] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Feedback type
+      options:
+        - New synthetic case
+        - Reference correction
+    validations:
+      required: true
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset and version
+      placeholder: fictional-aliases/v1
+    validations:
+      required: true
+  - type: input
+    id: case
+    attributes:
+      label: Existing case ID and affected field
+      description: Fill this in for a correction.
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed case or correction
+      description: Describe the synthetic source and expected output, or provide the old and proposed values. Explain why the change is needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: All examples and attachments are synthetic and contain no personal data, secrets or machine-local paths.
+          required: true

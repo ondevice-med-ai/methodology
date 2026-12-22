@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Toy normalisation output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["concept"],
+  "properties": {
+    "concept": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,17 @@
+schema_version: 1
+id: alias-table
+name: Alias table
+revision: 1
+author: example-user
+license: Apache-2.0
+task_contract: toy-normalisation-v1
+input_mode: text
+adapter:
+  kind: custom
+  entrypoint: adapter.py:predict
+parameters:
+  aliases:
+    zorbina: toy-a
+    zorb: toy-a
+    flumina: toy-b
+artifacts: []

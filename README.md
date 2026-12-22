@@ -1,0 +1,36 @@
+# OnDevice Med AI methodology
+
+OnDevice Med AI develops local, offline tools for doctor–patient communication. This repository holds what its public benchmarks share: the rules, the file formats and the `bench` command.
+
+**Benchmark first, adoption after.** A model or method enters the app only after it wins a [reference comparison](RULES.md#adoption) on synthetic data.
+
+| Benchmark | Task | Stage |
+| --- | --- | --- |
+| [`lab`](https://github.com/ondevice-med-ai/lab), to become `bench-lab-reports` | Read lab values from PDFs, scans and photos | Results published |
+| `bench-normalisation` | Match test names and units to shared concepts | Design, not public yet |
+| `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
+| Visit audio | Transcribe visits and draft notes | In preparation |
+
+The [registry](registry.yml) links every building block of the apps to its benchmark.
+
+## Start here
+
+- **To contribute:** choose a repository, read its `TASK.md`, then pick a [contribution](BENCHMARK_STANDARD.md#contribution-flows).
+- **With a coding agent:** point it to [AGENTS.md](AGENTS.md).
+- **To understand the results:** read the [rules](RULES.md) and the [leaderboard labels](BENCHMARK_STANDARD.md#leaderboard).
+- **To design a benchmark:** read the [standard](BENCHMARK_STANDARD.md) and the [domain guides](guides/README.md).
+
+## Try the example
+
+You need [uv](https://docs.astral.sh/uv/) and Git.
+
+```sh
+uv sync
+uv run bench --root example run alias-table/r1 --suite toy-dev-v1 --device my-laptop --handle my-name
+```
+
+## Versions
+
+Releases use tags such as `v0.1.0`. Each benchmark pins one in `bench.yaml` and `pyproject.toml`. Changes are listed in the [changelog](CHANGELOG.md).
+
+Code is under [Apache-2.0](LICENSE). Text and synthetic data are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).

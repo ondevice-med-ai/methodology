@@ -1,0 +1,23 @@
+name: New candidate idea
+description: Propose a method for this benchmark's task.
+title: "[Candidate] "
+body:
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and task fit
+      description: Describe the approach and which part of the task it addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Artefacts and device requirements
+      description: Link any proposed artefacts with revisions and licences. Include hardware or runtime requirements. Do not attach weights.
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Proposed comparison
+      description: Name a suite or design question, a baseline if available and any expected limitations.
+    validations:
+      required: true

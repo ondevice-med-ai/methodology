@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "toy-aliases",
+  "version": "v1",
+  "license": "CC-BY-4.0",
+  "cases": [
+    {
+      "id": "toy-001",
+      "group": "label-1",
+      "split": "dev",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": null,
+      "input": {
+        "label": "Zorbina"
+      },
+      "reference": {
+        "status": "ok",
+        "output": {
+          "concept": "toy-a"
+        }
+      }
+    },
+    {
+      "id": "toy-002",
+      "group": "label-2",
+      "split": "dev",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": null,
+      "input": {
+        "label": "Zorb"
+      },
+      "reference": {
+        "status": "ok",
+        "output": {
+          "concept": "toy-a"
+        }
+      }
+    },
+    {
+      "id": "toy-003",
+      "group": "label-3",
+      "split": "dev",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": "ambiguous-label",
+      "input": {
+        "label": "Mist"
+      },
+      "reference": {
+        "status": "abstain"
+      }
+    },
+    {
+      "id": "toy-004",
+      "group": "label-4",
+      "split": "public",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": null,
+      "input": {
+        "label": "Zorbina S."
+      },
+      "reference": {
+        "status": "ok",
+        "output": {
+          "concept": "toy-a"
+        }
+      }
+    },
+    {
+      "id": "toy-005",
+      "group": "label-5",
+      "split": "public",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": null,
+      "input": {
+        "label": "Flumina"
+      },
+      "reference": {
+        "status": "ok",
+        "output": {
+          "concept": "toy-b"
+        }
+      }
+    },
+    {
+      "id": "toy-006",
+      "group": "label-6",
+      "split": "public",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": null,
+      "input": {
+        "label": "Flu"
+      },
+      "reference": {
+        "status": "ok",
+        "output": {
+          "concept": "toy-b"
+        }
+      }
+    },
+    {
+      "id": "toy-007",
+      "group": "label-7",
+      "split": "public",
+      "language": "it",
+      "input_mode": "text",
+      "subsets": [],
+      "control": "ambiguous-label",
+      "input": {
+        "label": "Mista"
+      },
+      "reference": {
+        "status": "abstain"
+      }
+    }
+  ]
+}

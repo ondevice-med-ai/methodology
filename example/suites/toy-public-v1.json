@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "toy-public-v1",
+  "methodology_tag": "v0.1.0",
+  "task_contract": {
+    "id": "toy-normalisation-v1",
+    "sha256": "f2381a031e4b1b482f33769eb8b68f9ba1b1688c26ff1e317225ea67eeeba389"
+  },
+  "dataset": {
+    "id": "toy-aliases",
+    "version": "v1",
+    "split": "public",
+    "manifest_sha256": "c590240c65f2cf2848c72cb176a2ea09702ae4764e92c1676e6ed001bfae2e21"
+  },
+  "scorer": {
+    "sha256": "37ef6c2a6f97d0e9527fc593b26bd0dd200323226b7e11ad399f5f7620e27bf0"
+  },
+  "selectors": {
+    "languages": [],
+    "input_modes": [],
+    "subsets": []
+  },
+  "protocol": {
+    "preprocessing": "None",
+    "controls": [
+      "ambiguous-label"
+    ],
+    "seed": 42,
+    "repeats": 3,
+    "quality_repeat": 1,
+    "timeout_ms": 2000,
+    "timing_scope": "warm-end-to-end",
+    "timing_unit": "ms/case"
+  },
+  "metrics": {
+    "accuracy": {
+      "denominator": "All selected cases. An expected abstention counts as correct.",
+      "tolerance_absolute": 0,
+      "direction": "higher"
+    },
+    "wrong-answers": {
+      "denominator": "Count of answers given that were wrong.",
+      "tolerance_absolute": 0,
+      "direction": "lower"
+    }
+  }
+}

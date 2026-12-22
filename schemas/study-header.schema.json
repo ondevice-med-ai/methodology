@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ondevice-med-ai/methodology/schemas/study-header.schema.json",
+  "title": "Study README YAML header",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "title",
+    "date",
+    "author",
+    "question",
+    "status",
+    "dataset",
+    "scorer",
+    "suite",
+    "evidence_class"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$",
+      "maxLength": 39,
+      "description": "GitHub login. Compared without regard to case."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "in-progress",
+        "complete"
+      ]
+    },
+    "dataset": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/v[1-9][0-9]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scorer": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "sha256"
+          ],
+          "properties": {
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Lowercase SHA-256 of exact bytes unless the field identifies a candidate revision."
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "suite": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_class": {
+      "anyOf": [
+        {
+          "enum": [
+            "dev",
+            "retrospective",
+            "blind",
+            "external"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

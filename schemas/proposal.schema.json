@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ondevice-med-ai/methodology/schemas/proposal.schema.json",
+  "title": "Synthetic case proposal or correction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "author",
+    "dataset",
+    "license",
+    "synthetic_origin",
+    "rationale"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "new-case",
+        "correction"
+      ]
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$",
+      "maxLength": 39,
+      "description": "GitHub login. Compared without regard to case."
+    },
+    "dataset": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/v[1-9][0-9]*$",
+      "description": "Published dataset version, or the planned version named in bench.yaml. Corrections need a published version."
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "synthetic_origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "reference"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "input": {
+          "description": "Inline input for text or structured tasks."
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:[a-zA-Z0-9][a-zA-Z0-9._-]*/)*[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+                "description": "POSIX path relative to the folder that contains this JSON file."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "reference": {
+          "description": "Expected outcome. An abstention is an expected answer, not a missing one.",
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "output"
+              ],
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "output": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "const": "abstain"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "input"
+          ]
+        },
+        {
+          "required": [
+            "assets"
+          ]
+        }
+      ]
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "field",
+        "old_value",
+        "new_value"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        },
+        "old_value": {},
+        "new_value": {}
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "new-case"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "case"
+    ],
+    "properties": {
+      "correction": false
+    }
+  },
+  "else": {
+    "required": [
+      "correction"
+    ],
+    "properties": {
+      "case": false
+    }
+  }
+}

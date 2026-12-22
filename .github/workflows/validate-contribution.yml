@@ -1,0 +1,31 @@
+# Called by every bench-* repository on pull requests.
+# Tools, rules and scorer come from the base branch. The contribution is only read as data.
+name: validate-contribution
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          path: contribution
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --project trusted --frozen
+      - run: >
+          trusted/.venv/bin/bench --root contribution validate --changed
+          --trusted trusted --base "$BASE" --actor "$ACTOR"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ACTOR: ${{ github.event.pull_request.user.login }}

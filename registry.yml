@@ -1,0 +1,102 @@
+# Keys under bricks match the block IDs used on the project website.
+# States describe benchmark readiness. Repositories are in the ondevice-med-ai organisation.
+# Evidence records the public source or preparation status for each block.
+bricks:
+  parser:
+    block: Native PDF lab report reading
+    contract: Native PDF text to structured lab values
+    repo: bench-lab-reports
+    state: active
+    evidence:
+      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+        scope: Published text-to-table evidence. The app parser has no dedicated public score.
+  estrattore:
+    block: Scan and photo lab report reading
+    contract: Lab report image to structured lab values
+    repo: bench-lab-reports
+    state: active
+    evidence:
+      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+        scope: Published LabSynth image and scan comparisons.
+  verifica:
+    block: Human verification
+    contract: Extracted values and original report to user-confirmed values
+    repo: null
+    state: not-a-benchmark
+    evidence:
+      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+        scope: Reader error analysis informs the review step.
+  archivio:
+    block: On-device archive
+    contract: Documents and confirmed values to a local archive grouped by clinical event
+    repo: null
+    state: not-a-benchmark
+    evidence: []
+  esplora:
+    block: Calculations and trends
+    contract: Confirmed values to deterministic calculations and trend summaries
+    repo: null
+    state: planned
+    evidence: []
+  lingue:
+    block: Normalisation
+    contract: Transcribed concept label and unit to canonical concept and unit or abstention
+    repo: bench-normalisation
+    state: design
+    evidence:
+      - scope: Pilot. The site records implementation work and no public comparative result.
+  risponde:
+    block: Patient assistant
+    contract: Patient question and synthetic record to a grounded answer or abstention
+    repo: bench-patient-assistant
+    state: design
+    evidence: []
+  immagini:
+    block: Image linking
+    contract: Image and candidate reports to a linked report or abstention
+    repo: null
+    state: planned
+    evidence: []
+  sensori:
+    block: Sensor ingestion
+    contract: Wearable measurements to imported local records
+    repo: null
+    state: not-a-benchmark
+    evidence: []
+  audio:
+    block: Visit transcription
+    contract: Synthetic visit audio to a transcript
+    repo: null  # not public yet
+    state: active
+    evidence:
+      - scope: The site lists the transcription comparison as in preparation.
+  referto:
+    block: Post-visit draft report
+    contract: Visit transcript to a draft clinical note within the audio-to-note pipeline
+    repo: null  # not public yet
+    state: active
+    evidence: []
+  condivide:
+    block: Selective sharing
+    contract: Patient-selected records and access choices to a share package for the doctor
+    repo: null
+    state: not-a-benchmark
+    evidence: []
+  quadro:
+    block: Pre-visit report
+    contract: Patient-shared information to a concise pre-visit summary
+    repo: null
+    state: planned
+    evidence: []
+  app:
+    block: Patient app
+    contract: Product endpoint for patient-facing workflows
+    repo: null
+    state: not-a-benchmark
+    evidence: []
+  doc:
+    block: Doctor app
+    contract: Product endpoint for clinician-facing workflows
+    repo: null
+    state: not-a-benchmark
+    evidence: []
