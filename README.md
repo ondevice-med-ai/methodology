@@ -7,15 +7,21 @@ OnDevice Med AI develops local, offline tools for doctor–patient communication
 | Benchmark | Task | Stage |
 | --- | --- | --- |
 | [`lab`](https://github.com/ondevice-med-ai/lab), to become `bench-lab-reports` | Read lab values from PDFs, scans and photos | Results published |
-| `bench-normalisation` | Match test names and units to shared concepts | Design, not public yet |
 | `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
 | Visit audio | Transcribe visits and draft notes | In preparation |
+
+Two packages for the app live in their own repositories and do not use the `bench` format:
+
+| Package | Purpose | Stage |
+| --- | --- | --- |
+| [`lab-normaliser`](https://github.com/ondevice-med-ai/lab-normaliser) | Recognise the same lab test under different names | First release |
+| [`dicom-viewer`](https://github.com/ondevice-med-ai/dicom-viewer) | Read and show medical images | Goals and tests defined, not usable yet |
 
 The [registry](registry.yml) links every building block of the apps to its benchmark.
 
 ## Start here
 
-- **To contribute:** choose a repository, read its `TASK.md`, then pick a [contribution](BENCHMARK_STANDARD.md#contribution-flows).
+- **To contribute:** choose a repository above and start from its README. You do not need to write code: a doubt or a wrong example in an issue is useful too. The [contribution flows](BENCHMARK_STANDARD.md#contribution-flows) and `TASK.md` apply only to `bench-*` repositories, and none is public yet.
 - **With a coding agent:** point it to [AGENTS.md](AGENTS.md).
 - **To understand the results:** read the [rules](RULES.md) and the [leaderboard labels](BENCHMARK_STANDARD.md#leaderboard).
 - **To design a benchmark:** read the [standard](BENCHMARK_STANDARD.md) and the [domain guides](guides/README.md).
@@ -31,7 +37,7 @@ uv run bench --root example run alias-table/r1 --suite toy-dev-v1 --device my-la
 
 ## Versions
 
-Releases use tags such as `v0.1.0`. Each benchmark pins one in `bench.yaml` and `pyproject.toml`. Changes are listed in the [changelog](CHANGELOG.md).
+Releases use tags such as `v0.1.0`. Each `bench-*` repository pins one in `bench.yaml` and `pyproject.toml`. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## Contact
 

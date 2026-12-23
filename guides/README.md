@@ -6,7 +6,6 @@ No guide is written yet. Each one will be drafted with the first benchmark that 
 
 | Guide | Covers | Needed for |
 | --- | --- | --- |
-| `normalisation` | Names and units matched to shared concepts | `bench-normalisation` |
 | `document-reading` | Native PDFs, scans and photos of documents | `bench-lab-reports` |
 | `record-questions` | Answers grounded in a patient's record | `bench-patient-assistant` |
 | `clinical-audio` | Transcription and speaker attribution | Visit audio |
