@@ -8,7 +8,7 @@ bricks:
     repo: bench-lab-reports
     state: active
     evidence:
-      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+      - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
         scope: Published text-to-table evidence. The app parser has no dedicated public score.
   estrattore:
     block: Scan and photo lab report reading
@@ -16,7 +16,7 @@ bricks:
     repo: bench-lab-reports
     state: active
     evidence:
-      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+      - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
         scope: Published LabSynth image and scan comparisons.
   verifica:
     block: Human verification
@@ -24,7 +24,7 @@ bricks:
     repo: null
     state: not-a-benchmark
     evidence:
-      - source: https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md
+      - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
         scope: Reader error analysis informs the review step.
   archivio:
     block: On-device archive

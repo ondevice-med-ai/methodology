@@ -6,7 +6,7 @@ OnDevice Med AI develops local, offline tools for doctor–patient communication
 
 | Benchmark | Task | Stage |
 | --- | --- | --- |
-| [`lab`](https://github.com/ondevice-med-ai/lab), to become `bench-lab-reports` | Read lab values from PDFs, scans and photos | Results published |
+| [`bench-lab-reports`](https://github.com/ondevice-med-ai/bench-lab-reports) | Read lab values from PDFs, scans and photos | Results published |
 | `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
 | Visit audio | Transcribe visits and draft notes | In preparation |
 
@@ -21,7 +21,7 @@ The [registry](registry.yml) links every building block of the apps to its bench
 
 ## Start here
 
-- **To contribute:** choose a repository above and start from its README. You do not need to write code: a doubt or a wrong example in an issue is useful too. The [contribution flows](BENCHMARK_STANDARD.md#contribution-flows) and `TASK.md` apply only to `bench-*` repositories, and none is public yet.
+- **To contribute:** choose a repository above and start from its README. You do not need to write code: a doubt or a wrong example in an issue is useful too. The [contribution flows](BENCHMARK_STANDARD.md#contribution-flows) and `TASK.md` do not apply yet: `bench-lab-reports` was published before this standard and explains its own way to contribute.
 - **With a coding agent:** point it to [AGENTS.md](AGENTS.md).
 - **To understand the results:** read the [rules](RULES.md) and the [leaderboard labels](BENCHMARK_STANDARD.md#leaderboard).
 - **To design a benchmark:** read the [standard](BENCHMARK_STANDARD.md) and the [domain guides](guides/README.md).
