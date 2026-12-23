@@ -41,10 +41,11 @@ bricks:
   lingue:
     block: Normalisation
     contract: Transcribed concept label and unit to canonical concept and unit or abstention
-    repo: bench-normalisation
-    state: design
+    repo: lab-normaliser
+    state: not-a-benchmark
     evidence:
-      - scope: Pilot. The site records implementation work and no public comparative result.
+      - source: https://github.com/ondevice-med-ai/lab-normaliser/blob/main/measurements/0.1.0/RESULTS.md
+        scope: One measurement of release 0.1.0 on 99 invented rows. No comparison with other methods.
   risponde:
     block: Patient assistant
     contract: Patient question and synthetic record to a grounded answer or abstention

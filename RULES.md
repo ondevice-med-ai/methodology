@@ -2,7 +2,7 @@
 
 ## Synthetic data and privacy
 
-Use only synthetic inputs, references and examples. Clinical records, patient material and recordings of real visits are not allowed, even if de-identified. Remove metadata such as EXIF from photos of synthetic reports. Check generated content and attachments for identifiers, secrets and paths from your computer. Never commit model weights; reference them by immutable revision and digest.
+Use only synthetic inputs, references and examples. Clinical records, patient material and recordings of real visits are not allowed, even if de-identified. The printed name, unit, specimen or section title of a lab test may be reported on its own, without results, dates, people or laboratories. Remove metadata such as EXIF from photos of synthetic reports. Check generated content and attachments for identifiers, secrets and paths from your computer. Never commit model weights; reference them by immutable revision and digest.
 
 ## Dataset splits
 
