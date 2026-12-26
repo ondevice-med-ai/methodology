@@ -21,7 +21,7 @@ The [registry](registry.yml) links every building block of the apps to its bench
 
 ## Start here
 
-- **To contribute:** choose a repository above and start from its README. You do not need to write code: a doubt or a wrong example in an issue is useful too. The [contribution flows](BENCHMARK_STANDARD.md#contribution-flows) and `TASK.md` do not apply yet: `bench-lab-reports` was published before this standard and explains its own way to contribute.
+- **To contribute:** choose a repository above and start from its README. You do not need to write code: a doubt or a wrong example in an issue is useful too. `bench-lab-reports` is in its design stage: it accepts studies and synthetic cases through the [contribution flows](BENCHMARK_STANDARD.md#contribution-flows). New methods can be submitted once its next dataset and scorer are ready.
 - **With a coding agent:** point it to [AGENTS.md](AGENTS.md).
 - **To understand the results:** read the [rules](RULES.md) and the [leaderboard labels](BENCHMARK_STANDARD.md#leaderboard).
 - **To design a benchmark:** read the [standard](BENCHMARK_STANDARD.md) and the [domain guides](guides/README.md).

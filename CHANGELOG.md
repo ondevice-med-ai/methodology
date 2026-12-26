@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 (unreleased)
+## v0.2.0 (2026-12-26)
 
 `legacy_datasets` in `bench.yaml` lists dataset versions published before a repository adopted the standard. They stay unchanged, and suites cannot use them.
 
