@@ -35,7 +35,7 @@ Publish negative results, failures, abstentions and disagreements too.
 
 ## Adoption
 
-The app changes only after a reference comparison published in `evaluations/`:
+A model or method that a benchmark measures enters the app only after a reference comparison published in `evaluations/`:
 
 1. Before running anything, publish a plan. It names the component in use, the challengers, the suite, the device and software, the number of repeats, the tolerances and the rule for winning.
 2. Run every candidate under the same conditions. Record every attempt, including failed and excluded ones, with the reason.

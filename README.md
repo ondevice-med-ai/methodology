@@ -1,12 +1,12 @@
 # OnDevice Med AI methodology
 
-OnDevice Med AI develops local, offline tools for doctor–patient communication. This repository holds what its public benchmarks share: the rules, the file formats and the `bench` command.
+[OnDevice Med AI](https://github.com/ondevice-med-ai) builds medical AI that runs on people's own devices. This repository holds what its benchmarks share: the rules, the file formats and the `bench` command. It contains no results: each benchmark publishes its own.
 
-**Benchmark first, adoption after.** A model or method enters the app only after it wins a [reference comparison](RULES.md#adoption) on synthetic data.
+**Benchmark first, adoption after.** A model or method that a benchmark measures enters the app only after it wins a [reference comparison](RULES.md#adoption) on synthetic data. Packages without a benchmark have their own tests.
 
 | Benchmark | Task | Stage |
 | --- | --- | --- |
-| [`bench-lab-reports`](https://github.com/ondevice-med-ai/bench-lab-reports) | Read lab values from PDFs, scans and photos | Results published |
+| [`bench-lab-reports`](https://github.com/ondevice-med-ai/bench-lab-reports) | Read lab values from PDFs, images and simulated scans | First results published; next dataset in design |
 | `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
 | Visit audio | Transcribe visits and draft notes | In preparation |
 
@@ -14,10 +14,10 @@ Two packages for the app live in their own repositories and do not use the `benc
 
 | Package | Purpose | Stage |
 | --- | --- | --- |
-| [`lab-normaliser`](https://github.com/ondevice-med-ai/lab-normaliser) | Recognise the same lab test under different names | First release |
-| [`dicom-viewer`](https://github.com/ondevice-med-ai/dicom-viewer) | Read and show medical images | Goals and tests defined, not usable yet |
+| [`lab-normaliser`](https://github.com/ondevice-med-ai/lab-normaliser) | Recognise the same lab test under different names | Released |
+| [`dicom-viewer`](https://github.com/ondevice-med-ai/dicom-viewer) | Read and show medical images | Specification ready, not usable yet |
 
-The [registry](registry.yml) links every building block of the apps to its benchmark.
+The [registry](registry.yml) lists every building block of the apps and its benchmark, if it has one.
 
 ## Start here
 
