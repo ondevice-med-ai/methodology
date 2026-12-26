@@ -6,7 +6,7 @@ bricks:
     block: Native PDF lab report reading
     contract: Native PDF text to structured lab values
     repo: bench-lab-reports
-    state: active
+    state: design
     evidence:
       - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
         scope: Published text-to-table evidence. The app parser has no dedicated public score.
@@ -14,7 +14,7 @@ bricks:
     block: Scan and photo lab report reading
     contract: Lab report image to structured lab values
     repo: bench-lab-reports
-    state: active
+    state: design
     evidence:
       - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
         scope: Published LabSynth image and scan comparisons.

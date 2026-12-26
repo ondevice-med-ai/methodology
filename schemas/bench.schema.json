@@ -49,6 +49,15 @@
       },
       "uniqueItems": true
     },
+    "legacy_datasets": {
+      "type": "array",
+      "description": "Dataset versions published before the repository adopted this standard. They stay as they are and cannot be used in suites.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/v[1-9][0-9]*$"
+      },
+      "uniqueItems": true
+    },
     "limits": {
       "type": "object",
       "additionalProperties": false,
