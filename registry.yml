@@ -9,7 +9,9 @@ bricks:
     state: design
     evidence:
       - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/main/experiments/EXP-001/RESULTS.md
-        scope: Published text-to-table evidence. The app parser has no dedicated public score.
+        scope: Published text-to-table evidence.
+      - source: https://github.com/ondevice-med-ai/bench-lab-reports/blob/7575555834165d964a7c73de9722f77cab7280c0/experiments/EXP-001/reports/2026-12-12_exp001-hybrid-fresh/analysis.md
+        scope: The method of the lab-reader package, measured on synthetic reports before it became a package.
   estrattore:
     block: Scan and photo lab report reading
     contract: Lab report image to structured lab values

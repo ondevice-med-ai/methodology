@@ -10,10 +10,11 @@
 | `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
 | Visit audio | Transcribe visits and draft notes | In preparation |
 
-Two packages for the app live in their own repositories and do not use the `bench` format:
+Three packages for the app live in their own repositories and do not use the `bench` format:
 
 | Package | Purpose | Stage |
 | --- | --- | --- |
+| [`lab-reader`](https://github.com/ondevice-med-ai/lab-reader) | Read the results printed in a PDF report and mark the rows to check | Released |
 | [`lab-normaliser`](https://github.com/ondevice-med-ai/lab-normaliser) | Recognise the same lab test under different names | Released |
 | [`dicom-viewer`](https://github.com/ondevice-med-ai/dicom-viewer) | Read and show medical images | Specification ready, not usable yet |
 
