@@ -183,6 +183,20 @@ def test_design_stage(base):
     assert check(base)[0].startswith("OK studies/")
 
 
+def test_legacy_datasets_are_left_alone(base):
+    old = base / "datasets" / "older" / "v1"
+    old.mkdir(parents=True)
+    (old / "manifest.json").write_text('{"documents": []}', encoding="utf-8")
+    assert bench(base, "validate").returncode != 0
+    config = base / "bench.yaml"
+    config.write_text(config.read_text(encoding="utf-8") + "legacy_datasets: [older/v1]\n", encoding="utf-8")
+    assert bench(base, "validate").returncode == 0
+    refused = bench(base, "new-case", "wrong-unit", "--fix", "older/v1/case-1")
+    assert refused.returncode != 0 and "before the shared format" in refused.stderr
+    shutil.rmtree(old)
+    assert "older/v1 not found" in bench(base, "validate").stderr
+
+
 def test_case_proposals(base):
     assert bench(base, "new-case", "odd-label", "--dataset", "toy-aliases/v2").returncode == 0
     assert check(base)[0].startswith("OK proposals/")

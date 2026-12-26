@@ -191,9 +191,14 @@ def check_repository(repo: Repo) -> int:
     for name in ("README.md", "AGENTS.md", "TASK.md"):
         if not (repo.root / name).is_file():
             raise BenchError(f"{name} is missing")
+    for name in repo.config.get("legacy_datasets", []):
+        if not (repo.root / "datasets" / name).is_dir():
+            raise BenchError(f"bench.yaml: legacy dataset {name} not found")
     for path in sorted(repo.root.glob("datasets/*/v*/manifest.json")):
-        repo.manifest(path.parent.parent.name, path.parent.name)
-        checked += 1
+        dataset, version = path.parent.parent.name, path.parent.name
+        if not repo.is_legacy(dataset, version):
+            repo.manifest(dataset, version)
+            checked += 1
     for path in sorted(repo.root.glob("suites/*.json")):
         repo.suite(path.stem)
         checked += 1

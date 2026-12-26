@@ -143,8 +143,16 @@ class Repo:
     def is_maintainer(self, login: str) -> bool:
         return login.lower() in {name.lower() for name in self.config["maintainers"]}
 
+    def is_legacy(self, dataset: str, version: str) -> bool:
+        return f"{dataset}/{version}" in self.config.get("legacy_datasets", [])
+
     def manifest(self, dataset: str, version: str) -> tuple[Path, dict]:
         path = self.root / "datasets" / dataset / version / "manifest.json"
+        if self.is_legacy(dataset, version):
+            raise BenchError(
+                f"{dataset}/{version} was published before the shared format, so suites and correction files "
+                "cannot use it. Open an issue to report a mistake in it."
+            )
         data = load_checked(path, "manifest")
         if (data["id"], data["version"]) != (dataset, version):
             raise BenchError(f"{path}: id and version do not match the folder")

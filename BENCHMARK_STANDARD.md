@@ -69,6 +69,8 @@ A merged revision never changes. A new prompt, weight, precision, parameter or l
 
 `manifest.json` lists every case with its split, group, language, input mode, subsets, control name, input and reference. Its order is the order of the predictions. The reference is either an expected output or an expected abstention. See [the splits](RULES.md#dataset-splits).
 
+A dataset version published before its repository adopted this standard keeps its own format. List it under `legacy_datasets` in `bench.yaml`: `bench` then leaves it alone, and suites cannot use it. Keep its results where they were published. New dataset versions follow the shared format.
+
 A suite selects cases and fixes the seed, repeats, time limit, metrics and tolerances. An empty selector means everything, values in one list are alternatives, and different lists are combined. A suite records the digests of the manifest, the scorer and `schemas/`. If one of them changes, create a new suite ID and run `bench freeze-suite <id>`.
 
 A folder digest is the SHA-256 of one line per file, `<file SHA-256>  <relative path>`, sorted by path. Text files use LF.
