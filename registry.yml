@@ -73,6 +73,8 @@ bricks:
     state: active
     evidence:
       - scope: The site lists the transcription comparison as in preparation.
+      - source: https://github.com/ondevice-med-ai/bench-dictation
+        scope: Dictation by one speaker. A visit with several speakers is not covered.
   referto:
     block: Post-visit draft report
     contract: Visit transcript to a draft clinical note within the audio-to-note pipeline
