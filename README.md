@@ -7,6 +7,7 @@
 | Benchmark | Task | Stage |
 | --- | --- | --- |
 | [`bench-lab-reports`](https://github.com/ondevice-med-ai/bench-lab-reports) | Read lab values from PDFs, images and simulated scans | First results published; next dataset in design |
+| [`bench-dictation`](https://github.com/ondevice-med-ai/bench-dictation) | Write down what a clinician dictates | Open to new models |
 | `bench-patient-assistant` | Answer patients' questions from their own records | Design, not public yet |
 | Visit audio | Transcribe visits and draft notes | In preparation |
 
